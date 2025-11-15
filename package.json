@@ -1,0 +1,19 @@
+{
+  "name": "airbnb-scrapper",
+  "version": "1.0.0",
+  "scripts": {
+    "start": "ts-node src/main.ts",
+    "test-xpath": "ts-node src/test-xpath.ts",
+    "test-xpath-detailed": "ts-node src/test-xpath-detailed.ts",
+    "test-host": "ts-node src/test-host-page.ts"
+  },
+  "dependencies": {
+    "playwright": "^1.40.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "typescript": "^5.0.0",
+    "ts-node": "^10.9.0"
+  }
+}
+
