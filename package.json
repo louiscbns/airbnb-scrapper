@@ -1,19 +1,24 @@
 {
   "name": "airbnb-scrapper",
   "version": "1.0.0",
+  "description": "Scraper pour récupérer les hôtes professionnels Airbnb par ville",
+  "main": "dist/index.js",
   "scripts": {
-    "start": "ts-node src/main.ts",
-    "test-xpath": "ts-node src/test-xpath.ts",
-    "test-xpath-detailed": "ts-node src/test-xpath-detailed.ts",
-    "test-host": "ts-node src/test-host-page.ts"
+    "build": "tsc",
+    "start": "node dist/index.js",
+    "dev": "ts-node src/index.ts",
+    "test": "ts-node src/test-flow.ts"
   },
+  "keywords": ["airbnb", "scraper", "playwright"],
+  "author": "",
+  "license": "ISC",
   "dependencies": {
     "playwright": "^1.40.0"
   },
   "devDependencies": {
-    "@types/node": "^20.0.0",
-    "typescript": "^5.0.0",
-    "ts-node": "^10.9.0"
+    "@types/node": "^20.10.0",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.3.3"
   }
 }
 

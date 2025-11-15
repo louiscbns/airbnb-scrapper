@@ -1,6 +1,6 @@
-# Airbnb Scraper
+# Airbnb Scraper - Hôtes Professionnels
 
-Scraper pour récupérer tous les hôtes professionnels d'Airbnb par ville.
+Scraper pour récupérer tous les hôtes professionnels Airbnb par ville en utilisant Playwright.
 
 ## Installation
 
@@ -9,53 +9,78 @@ npm install
 npx playwright install chromium
 ```
 
-## Tests des XPath
+## Utilisation
 
-Avant de lancer le scraper complet, il faut identifier les bons XPath sur Airbnb car leur structure HTML peut changer.
+### Test du flow complet
 
-### Test simple
-
-```bash
-npm run test-xpath
-```
-
-Ce script va :
-- Ouvrir Airbnb sur une recherche Paris
-- Tester différents XPath pour trouver les listings
-- Ouvrir un listing et tester les XPath pour les détails
-- Ouvrir une page hôte et tester les XPath pour les informations hôte
-- Sauvegarder le HTML de la page dans `test-page.html`
-
-### Test détaillé (recommandé)
+Pour tester le flow avec une annonce spécifique (comme demandé) :
 
 ```bash
-npm run test-xpath-detailed
+npm run test
 ```
 
-Ce script va :
-- Tester systématiquement tous les XPath possibles
-- Sauvegarder les résultats dans `xpath-test-results.json`
-- Afficher les XPath qui fonctionnent avec le nombre d'éléments trouvés
-- Extraire des exemples de données pour chaque XPath fonctionnel
+Cela va :
+1. Ouvrir Airbnb
+2. Chercher les Airbnb de Paris
+3. Cliquer sur une annonce avec hôte professionnel
+4. Cliquer sur le profil de l'hôte
+5. Récupérer le prénom et nom de l'hôte
 
-## Structure du projet
+### Scraping d'une ville
 
-```
-airbnb-scrapper/
-├── src/
-│   ├── test-xpath.ts              # Test simple des XPath
-│   ├── test-xpath-detailed.ts     # Test détaillé avec sauvegarde JSON
-│   ├── scraper/                    # Scraper principal (à venir)
-│   ├── utils/                      # Utilitaires (à venir)
-│   └── models/                     # Modèles de données (à venir)
-└── package.json
+Pour scraper tous les hôtes professionnels d'une ville :
+
+```bash
+npm run dev -- "Paris" 50
 ```
 
-## Prochaines étapes
+Ou après compilation :
 
-1. ✅ Tester les XPath sur Airbnb
-2. ⏳ Identifier les XPath qui fonctionnent
-3. ⏳ Implémenter le scraper avec les bons XPath
-4. ⏳ Ajouter la gestion des données (sauvegarde JSON, déduplication)
-5. ⏳ Implémenter la navigation sur la carte par zones
+```bash
+npm run build
+npm start -- "Paris" 50
+```
+
+Arguments :
+- Premier argument : nom de la ville (défaut: "Paris")
+- Deuxième argument : nombre maximum d'annonces à scraper (défaut: 50)
+
+## Fonctionnalités
+
+- ✅ Détection automatique des hôtes professionnels
+- ✅ Récupération du prénom et nom de l'hôte
+- ✅ Stockage dans un fichier JSON (`data/scraped-data.json`)
+- ✅ Détection de doublons (évite de scraper les mêmes hôtes/logements)
+- ✅ Gestion des erreurs et retry
+- ✅ Statistiques de scraping
+
+## Structure des données
+
+Les données sont stockées dans `data/scraped-data.json` avec la structure suivante :
+
+```json
+{
+  "hosts": [
+    {
+      "id": "1465645609630987770",
+      "profileUrl": "https://www.airbnb.com/users/profile/...",
+      "firstName": "Prénom",
+      "lastName": "Nom",
+      "fullName": "Prénom Nom",
+      "isProfessional": true,
+      "listings": [...],
+      "scrapedAt": "2025-11-15T..."
+    }
+  ],
+  "listings": [...],
+  "lastUpdate": "2025-11-15T..."
+}
+```
+
+## Notes
+
+- Le scraper fonctionne en mode non-headless (navigateur visible) pour faciliter le debug
+- Des pauses sont ajoutées entre les requêtes pour éviter la détection
+- Les cookies sont automatiquement acceptés si nécessaire
+- Le scraper fait défiler la page pour charger plus de résultats
 

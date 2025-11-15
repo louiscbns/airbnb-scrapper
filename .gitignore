@@ -1,8 +1,9 @@
 node_modules/
 dist/
 *.log
-test-page.html
-scraped_data.json
-scraped_data.json.tmp
-.env
+.DS_Store
+data/
+*.json
+!package.json
+!tsconfig.json
 
