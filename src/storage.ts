@@ -1,6 +1,6 @@
 import * as fs from 'fs';
 import * as path from 'path';
-import { ScrapedData, Host, Listing } from './types';
+import { ScrapedData, Host, Listing, BusinessInfo } from './types';
 
 const DATA_FILE = path.join(__dirname, '../data/scraped-data.json');
 
@@ -20,7 +20,12 @@ export class DataStorage {
     if (fs.existsSync(DATA_FILE)) {
       try {
         const content = fs.readFileSync(DATA_FILE, 'utf-8');
-        return JSON.parse(content);
+        const parsed = JSON.parse(content);
+        // Migration : si businessInfo n'existe pas, l'initialiser
+        if (!parsed.businessInfo) {
+          parsed.businessInfo = [];
+        }
+        return parsed;
       } catch (error) {
         console.error('Erreur lors du chargement des données:', error);
         return this.getEmptyData();
@@ -33,6 +38,7 @@ export class DataStorage {
     return {
       hosts: [],
       listings: [],
+      businessInfo: [],
       lastUpdate: new Date().toISOString(),
     };
   }
@@ -103,6 +109,29 @@ export class DataStorage {
   }
 
   /**
+   * Ajoute ou met à jour une information business
+   */
+  addOrUpdateBusinessInfo(businessInfo: BusinessInfo): void {
+    const existingIndex = this.data.businessInfo.findIndex(
+      (b) => b.listingId === businessInfo.listingId && b.hostId === businessInfo.hostId
+    );
+    if (existingIndex >= 0) {
+      // Mise à jour : remplacer les informations existantes
+      this.data.businessInfo[existingIndex] = businessInfo;
+    } else {
+      this.data.businessInfo.push(businessInfo);
+    }
+    this.saveData();
+  }
+
+  /**
+   * Récupère toutes les informations business
+   */
+  getAllBusinessInfo(): BusinessInfo[] {
+    return this.data.businessInfo;
+  }
+
+  /**
    * Récupère les statistiques
    */
   getStats() {
@@ -110,6 +139,7 @@ export class DataStorage {
       totalHosts: this.data.hosts.length,
       totalListings: this.data.listings.length,
       professionalHosts: this.data.hosts.filter((h) => h.isProfessional).length,
+      totalBusinessInfo: this.data.businessInfo.length,
       lastUpdate: this.data.lastUpdate,
     };
   }

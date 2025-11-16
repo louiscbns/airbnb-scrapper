@@ -7,12 +7,20 @@
     "build": "tsc",
     "start": "node dist/index.js",
     "dev": "ts-node src/index.ts",
-    "test": "ts-node src/test-flow.ts"
+    "test": "ts-node src/test-flow.ts",
+    "test-flow": "ts-node src/test-flow.ts",
+    "test-map": "ts-node src/test-map-scraper.ts",
+    "serve-viz": "ts-node src/serve-visualization.ts"
   },
-  "keywords": ["airbnb", "scraper", "playwright"],
+  "keywords": [
+    "airbnb",
+    "scraper",
+    "playwright"
+  ],
   "author": "",
   "license": "ISC",
   "dependencies": {
+    "@etalab/fr-bounding-boxes": "^0.1.3",
     "playwright": "^1.40.0"
   },
   "devDependencies": {
@@ -21,4 +29,3 @@
     "typescript": "^5.3.3"
   }
 }
-
